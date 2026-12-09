@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://marlyx151-blip.github.io/dimensionnement-facile/sitemap.xml
