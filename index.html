@@ -6,9 +6,10 @@
 <title>Dimensionnement facile — dimensionnement solaire photovoltaïque autonome en ligne</title>
 <meta name="description" content="Outil en ligne en préparation pour les installateurs solaires : bilan des besoins, calcul des panneaux, batteries, régulateur et onduleur, vérification de compatibilité du matériel et rapport client. Gratuit pendant la phase de lancement.">
 <link rel="canonical" href="https://marlyx151-blip.github.io/dimensionnement-facile/">
-<meta name="theme-color" content="#0f2340">
+<meta name="theme-color" content="#0F2340">
 <meta name="google-site-verification" content="tWq9VlHgLbetvHw3ChYmv-j1P-AgizOc5v8ppE6kJDE">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="polices/AtkinsonHyperlegibleNext-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Dimensionnement facile">
@@ -42,15 +43,19 @@
 }
 </script>
 <style>
+/* Aligné sur le design system v0.1 « Plaque signalétique » (dépôt systeme-de-dimensionnement, design-system/) */
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("polices/AtkinsonHyperlegibleNext-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
 :root{
-  --nuit:#0f2340; --nuit-2:#1a3560; --ambre:#f2a516; --ambre-clair:#fff4dc;
-  --texte:#1c2430; --gris:#5b6675; --fond:#fbfaf7; --ligne:#e4e1d8;
-  --ok:#1e7a46; --ok-fond:#e5f4ea; --ko:#b42318; --ko-fond:#fde8e6; --ne:#4a5b70; --ne-fond:#e9eef4;
-  --rayon:14px;
+  --nuit:#0F2340; --nuit-2:#1D4E89; --ambre:#F2A516; --ambre-survol:#D98F05; --ambre-clair:#FFF3D6;
+  --texte:#1F2A37; --gris:#4A5666; --fond:#F3F5F7; --ligne:#D5DBE2;
+  --ok:#146C3A; --ok-fond:#E4F2E9; --ok-bord:#9BCDAE; --ko:#B42318; --ko-fond:#FCE9E7; --ko-bord:#F0B3AD; --ne:#475569; --ne-fond:#EDF0F4;
+  --rayon:8px; --rayon-commande:3px;
+  --police:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --d-lente:640ms; --courbe-mesure:cubic-bezier(.22,1,.36,1); --courbe:cubic-bezier(.2,.7,.3,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--texte);background:var(--fond);line-height:1.6;font-size:17px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:var(--police);color:var(--texte);background:var(--fond);line-height:1.55;font-size:17px;font-variant-numeric:tabular-nums}
 a{color:var(--nuit-2)}
 .contenu{max-width:1040px;margin:0 auto;padding:0 20px}
 header.haut{background:var(--nuit);color:#fff}
@@ -59,15 +64,17 @@ header.haut{background:var(--nuit);color:#fff}
 .marque svg{width:34px;height:34px;flex:none}
 .barre nav a{color:#fff;opacity:.85;text-decoration:none;font-size:.95rem;margin-left:18px}
 .barre nav a:hover{opacity:1}
-.hero{padding:56px 0 72px}
-.pastille{display:inline-block;background:rgba(242,165,22,.16);color:var(--ambre);border:1px solid rgba(242,165,22,.45);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600}
+.hero{padding:56px 20px 72px}
+.pastille{display:inline-block;background:rgba(242,165,22,.16);color:var(--ambre);border:1px solid rgba(242,165,22,.45);border-radius:var(--rayon-commande);padding:4px 10px;font-size:.88rem;font-weight:600}
 h1{font-size:clamp(2rem,5.2vw,3.2rem);line-height:1.12;margin:18px 0 18px;max-width:18ch;letter-spacing:-.01em}
 .hero p.chapeau{font-size:1.15rem;max-width:58ch;color:#d9e2ee;margin:0 0 28px}
 .boutons{display:flex;flex-wrap:wrap;gap:12px}
-.bouton{display:inline-block;padding:14px 22px;border-radius:10px;font-weight:700;text-decoration:none;min-height:48px}
-.bouton.principal{background:var(--ambre);color:var(--nuit)}
-.bouton.principal:hover{background:#ffb829}
-.bouton.second{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.bouton{display:inline-flex;align-items:center;padding:12px 22px;border-radius:var(--rayon-commande);font-weight:720;text-decoration:none;min-height:48px;border:2px solid transparent;transition:background-color 120ms var(--courbe)}
+.bouton:active{transform:translateY(1px)}
+.bouton.principal{background:var(--ambre);color:var(--nuit);border-color:var(--ambre)}
+.bouton.principal:hover{background:var(--ambre-survol);border-color:var(--ambre-survol)}
+.bouton.second{border-color:rgba(255,255,255,.6);color:#fff}
+.bouton.second:hover{background:rgba(255,255,255,.08)}
 section{padding:64px 0}
 section.alt{background:#fff;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
 h2{font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.2;margin:0 0 12px;color:var(--nuit)}
@@ -78,13 +85,14 @@ h2{font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.2;margin:0 0 12px;color:var(
 .etapes h3{margin:0 0 6px;font-size:1.08rem;color:var(--nuit)}
 .etapes p{margin:0;color:var(--gris);font-size:.97rem}
 .etats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.etat{border-radius:var(--rayon);padding:20px;border:1px solid transparent}
+.etat{border-radius:var(--rayon);padding:20px;border:1px solid transparent;border-left-width:6px}
 .etat strong{display:flex;align-items:center;gap:8px;font-size:1.05rem}
 .etat p{margin:8px 0 0;font-size:.96rem}
-.etat.ok{background:var(--ok-fond);border-color:#b9dfc6}.etat.ok strong{color:var(--ok)}
-.etat.ko{background:var(--ko-fond);border-color:#f4c2bd}.etat.ko strong{color:var(--ko)}
-.etat.ne{background:var(--ne-fond);border-color:#cdd7e3}.etat.ne strong{color:var(--ne)}
-.icone{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:.9rem;font-weight:800;flex:none}
+.etat.ok{background:var(--ok-fond);border-color:var(--ok-bord);border-left-color:var(--ok)}.etat.ok strong{color:var(--ok)}
+.etat.ko{background:var(--ko-fond);border-color:var(--ko-bord);border-left-color:var(--ko)}.etat.ko strong{color:var(--ko)}
+.etat.ne{background:var(--ne-fond);border:1.5px dashed var(--ne);border-left:6px dashed var(--ne)}.etat.ne strong{color:var(--ne)}
+.icone{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;flex:none}
+.icone svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .ok .icone{background:var(--ok)}.ko .icone{background:var(--ko)}.ne .icone{background:var(--ne)}
 .note{margin-top:22px;color:var(--gris);font-size:.95rem;max-width:70ch}
 .profils{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
@@ -92,13 +100,13 @@ h2{font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.2;margin:0 0 12px;color:var(
 .profil.prioritaire{border:2px solid var(--ambre);background:var(--ambre-clair)}
 .profil h3{margin:0 0 6px;color:var(--nuit)}
 .profil p{margin:0;color:var(--gris);font-size:.97rem}
-.etiquette{display:inline-block;font-size:.78rem;font-weight:700;color:var(--nuit);background:var(--ambre);border-radius:6px;padding:2px 8px;margin-bottom:8px}
-.pilote{background:var(--nuit);color:#fff;border-radius:20px;padding:36px;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.etiquette{display:inline-block;font-size:.8rem;font-weight:700;color:var(--nuit);background:var(--ambre);border-radius:var(--rayon-commande);padding:2px 8px;margin-bottom:8px}
+.pilote{background:var(--nuit);color:#fff;border-radius:var(--rayon);padding:36px;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .pilote h2{color:#fff}
 .pilote ul{margin:0;padding-left:20px;color:#d9e2ee}
 .pilote li{margin:6px 0}
-.pilote h3{margin:0 0 8px;color:var(--ambre);font-size:1rem;text-transform:uppercase;letter-spacing:.06em}
-.encart{background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.35);border-radius:12px;padding:16px;margin-top:18px;color:#d9e2ee;font-size:.96rem}
+.pilote h3{margin:0 0 8px;color:var(--ambre);font-size:1.08rem}
+.encart{background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.35);border-radius:var(--rayon);padding:16px;margin-top:18px;color:#d9e2ee;font-size:.96rem}
 details{border-bottom:1px solid var(--ligne);padding:16px 0}
 summary{cursor:pointer;font-weight:700;color:var(--nuit);font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
@@ -107,8 +115,35 @@ details[open] summary::after{content:"−"}
 details p{margin:10px 0 0;color:var(--gris)}
 footer{background:var(--nuit);color:#b9c6d8;padding:32px 0;font-size:.9rem}
 footer p{margin:4px 0}
-:focus-visible{outline:3px solid var(--ambre);outline-offset:2px}
-@media (max-width:560px){.barre nav{display:none}.hero{padding:40px 0 56px}section{padding:48px 0}.pilote{padding:24px}}
+:focus-visible{outline:3px solid var(--ambre);outline-offset:2px;border-radius:var(--rayon-commande)}
+/* Démonstration : un contrôle de compatibilité, avec la mesure (seule animation de la page) */
+.hero{display:grid;gap:40px;align-items:center}
+@media (min-width:900px){.hero{grid-template-columns:1.05fr .95fr}}
+.verif{background:#fff;color:var(--texte);border-radius:var(--rayon);border-left:6px solid var(--ok);padding:20px 20px 18px 22px;display:grid;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.verif h2{font-size:1.15rem;margin:0;color:var(--nuit)}
+.verif .liaison{margin:2px 0 0;font-size:.9rem;color:var(--gris)}
+.badge{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:3px 10px 3px 8px;border:1px solid var(--ok-bord);background:var(--ok-fond);color:var(--ok);border-radius:var(--rayon-commande);font-weight:720;font-size:.92rem}
+.badge svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.comparaison{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.comparaison .v{font-size:1.6rem;font-weight:600;color:var(--nuit);white-space:nowrap}
+.comparaison .u{font-weight:400;color:var(--gris)}
+.comparaison .op{color:var(--gris);font-size:1.2rem}
+.comparaison .marge{color:var(--ok);font-weight:720}
+.jauge{position:relative;padding-top:22px}
+.jauge .piste{position:relative;height:14px;border-radius:2px;background:#E9EDF1;border:1px solid var(--ligne)}
+.jauge .rempli{position:absolute;inset:0 auto 0 0;width:64.5%;background:var(--ok);transform-origin:left center}
+.jauge .limite{position:absolute;top:-6px;bottom:-6px;left:75%;width:3px;margin-left:-1.5px;background:var(--nuit)}
+.jauge .repere{position:absolute;top:0;left:75%;transform:translateX(-50%);font-size:.8rem;font-weight:600;color:var(--nuit);white-space:nowrap}
+.jauge .echelle{display:flex;justify-content:space-between;font-size:.8rem;color:var(--gris);margin-top:4px}
+.verif .exemple{margin:0;font-size:.8rem;color:var(--gris)}
+@media (prefers-reduced-motion:no-preference){
+  .jauge .rempli{animation:mesure var(--d-lente) var(--courbe-mesure) .3s both}
+  .verif .badge{animation:frappe 340ms var(--courbe) calc(.3s + var(--d-lente) * .7) both}
+}
+@keyframes mesure{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes frappe{0%{opacity:0;transform:scale(1.25)}60%{opacity:1;transform:scale(.97)}100%{transform:scale(1)}}
+details summary::after{transition:transform 200ms var(--courbe)}
+@media (max-width:560px){.barre nav{display:none}.hero{padding:40px 20px 56px}section{padding:48px 0}.pilote{padding:24px}}
 </style>
 </head>
 <body>
@@ -121,13 +156,29 @@ footer p{margin:4px 0}
     <nav aria-label="Navigation principale"><a href="#fonctionnement">Comment ça marche</a><a href="#pilote">Installateurs pilotes</a><a href="#questions">Questions</a></nav>
   </div>
   <div class="contenu hero">
-    <span class="pastille">En préparation · gratuit pendant la phase de lancement</span>
+    <div>
+    <span class="pastille">En préparation. Gratuit pendant la phase de lancement.</span>
     <h1>Dimensionnez vos installations solaires sans approximation.</h1>
     <p class="chapeau">Décrivez le besoin de votre client. L'outil calcule ce que l'installation doit fournir, vérifie que le matériel que vous choisissez y répond, et prépare un rapport clair à lui remettre.</p>
     <div class="boutons">
       <a class="bouton principal" href="#pilote">Devenir installateur pilote</a>
       <a class="bouton second" href="#fonctionnement">Voir comment ça marche</a>
     </div>
+    </div>
+    <figure class="verif" style="margin:0" aria-label="Exemple de contrôle de compatibilité">
+      <div>
+        <h2>Tension à vide maximale du champ</h2>
+        <p class="liaison">3 modules de 335&#8239;Wc en série → régulateur MPPT 150/35</p>
+      </div>
+      <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Compatible dans les limites évaluées</span>
+      <div class="comparaison"><span class="v">129,0&#8239;<span class="u">V</span></span><span class="op">≤</span><span class="v">150&#8239;<span class="u">V</span></span><span class="marge">marge 14&#8239;%</span></div>
+      <div class="jauge" role="img" aria-label="129,0 volts sur une limite de 150 volts">
+        <span class="repere">limite 150&#8239;V</span>
+        <div class="piste"><div class="rempli"></div><div class="limite"></div></div>
+        <div class="echelle"><span>0</span><span>200&#8239;V</span></div>
+      </div>
+      <figcaption class="exemple">Exemple illustratif : à 10&#8239;°C, le champ reste sous la tension admise par le régulateur.</figcaption>
+    </figure>
   </div>
 </header>
 
@@ -150,9 +201,9 @@ footer p{margin:4px 0}
     <h2>Une vérification honnête, en trois réponses</h2>
     <p class="intro">Chaque contrôle de compatibilité donne l'une de ces trois réponses. Ce qui n'a pas pu être vérifié n'est jamais présenté comme réussi.</p>
     <div class="etats">
-      <div class="etat ok"><strong><span class="icone" aria-hidden="true">✓</span>Compatible</strong><p>Le matériel répond au besoin calculé, dans les limites de ce qui a été évalué.</p></div>
-      <div class="etat ko"><strong><span class="icone" aria-hidden="true">✕</span>Incompatible</strong><p>Un écart a été trouvé. L'outil indique lequel, pour que vous puissiez corriger avant le chantier.</p></div>
-      <div class="etat ne"><strong><span class="icone" aria-hidden="true">?</span>Non évaluable</strong><p>Une donnée manque, par exemple sur la fiche d'un équipement. L'outil le dit clairement au lieu de deviner.</p></div>
+      <div class="etat ok"><strong><span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span>Compatible dans les limites évaluées</strong><p>Le matériel répond au besoin calculé, et la marge restante est affichée pour chaque contrôle.</p></div>
+      <div class="etat ko"><strong><span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Incompatible</strong><p>Un écart a été trouvé. L'outil indique lequel, pour que vous puissiez corriger avant le chantier.</p></div>
+      <div class="etat ne"><strong><span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.8 9a3.3 3.3 0 1 1 4.7 3c-1 .5-1.5 1.2-1.5 2.2v.6M12 19h.01"/></svg></span>Non évaluable</strong><p>Une donnée manque, par exemple sur la fiche d'un équipement. L'outil le dit clairement au lieu de deviner.</p></div>
     </div>
     <p class="note">Le rapport aide à justifier vos choix devant votre client. Il ne remplace ni une certification, ni une attestation de conformité.</p>
   </div>
