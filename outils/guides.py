@@ -59,11 +59,12 @@ def page(chemin, titre, titre_court, description, corps, fil, jsonld, prof):
 </header>
 <main class="contenu">
 <p class="fil">{fil}</p>
+<p class="raccourci">Phase pilote ouverte au Bénin : <a href="{APP}/compte/inscription/">Créer mon compte pilote</a> · <a href="{APP}/compte/connexion/">Se connecter</a></p>
 {corps}
 </main>
 <footer>
   <div class="contenu">
-    <p class="liens"><a href="{r}">Accueil</a><a href="{r}guides/">Guides pratiques</a><a href="{r}glossaire/">Glossaire</a><a href="{r}en/">English</a></p>
+    <p class="liens"><a href="{r}">Accueil</a><a href="{r}guides/">Guides pratiques</a><a href="{r}glossaire/">Glossaire</a><a href="{r}en/">English</a><a href="{APP}/compte/inscription/">Créer mon compte pilote</a><a href="{APP}/compte/connexion/">Se connecter</a></p>
     <p><strong style="color:#fff">Dimensionnement facile</strong> — nom provisoire. Outil de dimensionnement solaire en phase pilote au Bénin.</p>
     <p>Contact : <a href="{WA}">WhatsApp +229 98 02 10 53</a> · <a href="mailto:marlyx151@gmail.com">marlyx151@gmail.com</a></p>
     <p>Ce site ne dépose aucun cookie.</p>
