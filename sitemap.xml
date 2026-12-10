@@ -1,4 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://marlyx151-blip.github.io/dimensionnement-facile/</loc><lastmod>2026-12-09</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://marlyx151-blip.github.io/dimensionnement-facile/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://marlyx151-blip.github.io/dimensionnement-facile/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marlyx151-blip.github.io/dimensionnement-facile/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marlyx151-blip.github.io/dimensionnement-facile/"/>
+  </url>
+  <url>
+    <loc>https://marlyx151-blip.github.io/dimensionnement-facile/en/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://marlyx151-blip.github.io/dimensionnement-facile/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marlyx151-blip.github.io/dimensionnement-facile/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marlyx151-blip.github.io/dimensionnement-facile/"/>
+  </url>
+  <url><loc>https://marlyx151-blip.github.io/dimensionnement-facile/guides/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://marlyx151-blip.github.io/dimensionnement-facile/guides/bilan-des-besoins/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://marlyx151-blip.github.io/dimensionnement-facile/guides/donnees-du-site/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://marlyx151-blip.github.io/dimensionnement-facile/guides/fiche-technique/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://marlyx151-blip.github.io/dimensionnement-facile/glossaire/</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>
