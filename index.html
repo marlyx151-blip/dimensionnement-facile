@@ -6,12 +6,16 @@
 <title>Dimensionnement facile — dimensionnement solaire photovoltaïque autonome en ligne</title>
 <meta name="description" content="Outil en ligne pour les installateurs solaires, en phase pilote au Bénin : bilan des besoins, calcul des panneaux, batteries, régulateur et onduleur, vérification de compatibilité et rapport client. Les calculs s'ouvriront après relecture des méthodes. Gratuit pendant la phase de lancement.">
 <link rel="canonical" href="https://marlyx151-blip.github.io/dimensionnement-facile/">
+<link rel="alternate" hreflang="fr" href="https://marlyx151-blip.github.io/dimensionnement-facile/">
+<link rel="alternate" hreflang="en" href="https://marlyx151-blip.github.io/dimensionnement-facile/en/">
+<link rel="alternate" hreflang="x-default" href="https://marlyx151-blip.github.io/dimensionnement-facile/">
 <meta name="theme-color" content="#0F2340">
 <meta name="google-site-verification" content="tWq9VlHgLbetvHw3ChYmv-j1P-AgizOc5v8ppE6kJDE">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="polices/AtkinsonHyperlegibleNext-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="geo.region" content="BJ">
 <meta property="og:site_name" content="Dimensionnement facile">
 <meta property="og:title" content="Dimensionnement facile — le dimensionnement solaire vérifié">
@@ -37,7 +41,7 @@
         {"@type": "Question", "name": "L'outil est-il gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, toutes les fonctions seront gratuites pendant la phase de lancement. Cette gratuité est une phase, annoncée comme telle. Vous pourrez soutenir le projet par une contribution volontaire, jamais obligatoire."}},
         {"@type": "Question", "name": "Quelles installations pourra-t-on dimensionner ?", "acceptedAnswer": {"@type": "Answer", "text": "D'abord les installations photovoltaïques autonomes (hors réseau) avec stockage. Les installations hybrides hors réseau, avec groupe électrogène ou éolien, viendront ensuite."}},
         {"@type": "Question", "name": "L'outil fonctionne-t-il sans connexion ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. L'outil est entièrement en ligne : vos projets sont enregistrés automatiquement et accessibles depuis votre téléphone comme depuis un ordinateur."}},
-        {"@type": "Question", "name": "Dans quels pays l'outil sera-t-il disponible ?", "acceptedAnswer": {"@type": "Answer", "text": "Le lancement se fait au Bénin. L'outil s'ouvrira ensuite progressivement au reste de l'Afrique. Il sera d'abord en français, puis en anglais."}},
+        {"@type": "Question", "name": "Dans quels pays l'outil sera-t-il disponible ?", "acceptedAnswer": {"@type": "Answer", "text": "Le lancement se fait au Bénin. L'outil s'ouvrira ensuite progressivement au reste de l'Afrique. L'application est disponible en français et en anglais."}},
         {"@type": "Question", "name": "Le rapport vaut-il certification ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Le rapport présente les besoins, les hypothèses, les calculs et les résultats de vérification. Il aide à justifier vos choix, mais ne remplace ni une certification ni une attestation de conformité."}}
       ]
     }
@@ -81,12 +85,12 @@ section{padding:64px 0}
 section.alt{background:#fff;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
 h2{font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.2;margin:0 0 12px;color:var(--nuit)}
 .intro{color:var(--gris);max-width:62ch;margin:0 0 32px}
-.etapes{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:e}
+.etapes{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));counter-reset:e}
 .etapes li{background:#fff;border:1px solid var(--ligne);border-radius:var(--rayon);padding:22px;counter-increment:e}
 .etapes li::before{content:counter(e);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--nuit);color:#fff;font-weight:700;margin-bottom:10px}
 .etapes h3{margin:0 0 6px;font-size:1.08rem;color:var(--nuit)}
 .etapes p{margin:0;color:var(--gris);font-size:.97rem}
-.etats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.etats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
 .etat{border-radius:var(--rayon);padding:20px;border:1px solid transparent;border-left-width:6px}
 .etat strong{display:flex;align-items:center;gap:8px;font-size:1.05rem}
 .etat p{margin:8px 0 0;font-size:.96rem}
@@ -97,13 +101,13 @@ h2{font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.2;margin:0 0 12px;color:var(
 .icone svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .ok .icone{background:var(--ok)}.ko .icone{background:var(--ko)}.ne .icone{background:var(--ne)}
 .note{margin-top:22px;color:var(--gris);font-size:.95rem;max-width:70ch}
-.profils{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.profils{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
 .profil{border:1px solid var(--ligne);border-radius:var(--rayon);padding:22px;background:var(--fond)}
 .profil.prioritaire{border:2px solid var(--ambre);background:var(--ambre-clair)}
 .profil h3{margin:0 0 6px;color:var(--nuit)}
 .profil p{margin:0;color:var(--gris);font-size:.97rem}
 .etiquette{display:inline-block;font-size:.8rem;font-weight:700;color:var(--nuit);background:var(--ambre);border-radius:var(--rayon-commande);padding:2px 8px;margin-bottom:8px}
-.pilote{background:var(--nuit);color:#fff;border-radius:var(--rayon);padding:36px;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.pilote{background:var(--nuit);color:#fff;border-radius:var(--rayon);padding:36px;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
 .pilote h2{color:#fff}
 .pilote ul{margin:0;padding-left:20px;color:#d9e2ee}
 .pilote li{margin:6px 0}
@@ -159,7 +163,7 @@ details summary::after{transition:transform 200ms var(--courbe)}
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f2a516"/><g stroke="#0f2340" stroke-width="4" stroke-linecap="round"><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M49 15l-4 4M19 45l-4 4"/></g><circle cx="32" cy="32" r="13" fill="#0f2340"/><path d="M26 32.5l4.2 4.2L38.5 28" fill="none" stroke="#f2a516" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Dimensionnement facile
     </a>
-    <nav aria-label="Navigation principale"><a href="#fonctionnement">Comment ça marche</a><a href="#pilote">Installateurs pilotes</a><a href="#questions">Questions</a><a class="acces" href="https://dimensionnement-facile.onrender.com/compte/connexion/">Se connecter</a></nav>
+    <nav aria-label="Navigation principale"><a href="#fonctionnement">Comment ça marche</a><a href="#pilote">Installateurs pilotes</a><a href="guides/">Guides</a><a href="en/" hreflang="en" lang="en">English</a><a class="acces" href="https://dimensionnement-facile.onrender.com/compte/connexion/">Se connecter</a></nav>
   </div>
   <div class="contenu hero">
     <div>
@@ -254,7 +258,7 @@ details summary::after{transition:transform 200ms var(--courbe)}
     <details><summary>L'outil fonctionne-t-il sans connexion ?</summary><p>Non. L'outil est entièrement en ligne : vos projets sont enregistrés automatiquement et accessibles depuis votre téléphone comme depuis un ordinateur.</p></details>
     <details><summary>Le rapport vaut-il certification ?</summary><p>Non. Le rapport présente les besoins, les hypothèses, les calculs et les résultats de vérification. Il aide à justifier vos choix, mais ne remplace ni une certification ni une attestation de conformité.</p></details>
     <details><summary>Puis-je déjà calculer une installation ?</summary><p>Pas encore. L'application pilote est en ligne : vous pouvez créer votre compte et préparer vos projets. Les résultats de calcul s'afficheront seulement quand les méthodes auront été relues et approuvées. Nous préférons ne rien afficher plutôt qu'un résultat non vérifié. Nous n'annonçons pas de date tant qu'elle n'est pas sûre.</p></details>
-    <details><summary>Dans quels pays l'outil sera-t-il disponible ?</summary><p>Le lancement se fait au Bénin. L'outil s'ouvrira ensuite progressivement au reste de l'Afrique. Il sera d'abord en français, puis en anglais.</p></details>
+    <details><summary>Dans quels pays l'outil sera-t-il disponible ?</summary><p>Le lancement se fait au Bénin. L'outil s'ouvrira ensuite progressivement au reste de l'Afrique. L'application est disponible en français et en anglais.</p></details>
     <details><summary>Est-ce lié à une marque de matériel ?</summary><p>Non. L'outil est indépendant des fabricants et des distributeurs. Aucune marque ne peut payer pour être mieux placée dans les résultats.</p></details>
   </div>
 </section>
@@ -264,6 +268,7 @@ details summary::after{transition:transform 200ms var(--courbe)}
   <div class="contenu">
     <p><strong style="color:#fff">Dimensionnement facile</strong> — nom provisoire. Outil de dimensionnement solaire en préparation, lancement au Bénin, puis dans le reste de l'Afrique.</p>
     <p>Contact : <a href="https://wa.me/22998021053?text=Bonjour%2C%20je%20suis%20installateur%20et%20je%20souhaite%20participer%20au%20pilote%20Dimensionnement%20facile." style="color:#F2A516">WhatsApp +229 98 02 10 53</a> · <a href="mailto:marlyx151@gmail.com" style="color:#F2A516">marlyx151@gmail.com</a></p>
+    <p>Guides pratiques : <a href="guides/bilan-des-besoins/" style="color:#F2A516">bilan des besoins</a> · <a href="guides/donnees-du-site/" style="color:#F2A516">données du site</a> · <a href="guides/fiche-technique/" style="color:#F2A516">lire une fiche technique</a> · <a href="glossaire/" style="color:#F2A516">glossaire</a> · <a href="en/" hreflang="en" lang="en" style="color:#F2A516">English version</a></p>
     <p>Ce site ne dépose aucun cookie.</p>
   </div>
 </footer>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimensionnement facile — online off-grid solar PV sizing for installers</title>
+<meta name="description" content="Online off-grid solar sizing tool for installers, in pilot phase in Benin: load assessment, sizing of panels, batteries, charge controller and inverter, compatibility check and client report. Calculations will open once the methods have been reviewed. Free during the launch phase.">
+<link rel="canonical" href="https://marlyx151-blip.github.io/dimensionnement-facile/en/">
+<link rel="alternate" hreflang="fr" href="https://marlyx151-blip.github.io/dimensionnement-facile/">
+<link rel="alternate" hreflang="en" href="https://marlyx151-blip.github.io/dimensionnement-facile/en/">
+<link rel="alternate" hreflang="x-default" href="https://marlyx151-blip.github.io/dimensionnement-facile/">
+<meta name="theme-color" content="#0F2340">
+<meta name="google-site-verification" content="tWq9VlHgLbetvHw3ChYmv-j1P-AgizOc5v8ppE6kJDE">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../polices/AtkinsonHyperlegibleNext-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="geo.region" content="BJ">
+<meta property="og:site_name" content="Dimensionnement facile">
+<meta property="og:title" content="Dimensionnement facile — solar sizing, checked">
+<meta property="og:description" content="Pilot open in Benin: create your account and prepare your projects. Calculations will open once the methods have been reviewed. Free during the launch phase.">
+<meta property="og:url" content="https://marlyx151-blip.github.io/dimensionnement-facile/en/">
+<meta property="og:image" content="https://marlyx151-blip.github.io/dimensionnement-facile/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Dimensionnement facile",
+      "url": "https://marlyx151-blip.github.io/dimensionnement-facile/en/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Is the tool free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, all features are free during the launch phase. This free period is a phase, announced as such. You will be able to support the project with a voluntary contribution, never compulsory."}},
+        {"@type": "Question", "name": "Which systems will it size?", "acceptedAnswer": {"@type": "Answer", "text": "First, stand-alone (off-grid) photovoltaic systems with storage. Off-grid hybrid systems, with a generator or wind turbine, will come later."}},
+        {"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "No. The tool is fully online: your projects are saved automatically and available from your phone as well as from a computer."}},
+        {"@type": "Question", "name": "In which countries will it be available?", "acceptedAnswer": {"@type": "Answer", "text": "The launch is in Benin. The tool will then open step by step to the rest of Africa, starting with neighbouring countries. The application is available in French and English."}},
+        {"@type": "Question", "name": "Is the report a certification?", "acceptedAnswer": {"@type": "Answer", "text": "No. The report sets out the loads, the assumptions, the calculations and the check results. It helps you justify your choices, but it is neither a certification nor a certificate of compliance."}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* Aligné sur le design system v0.1 « Plaque signalétique » (dépôt systeme-de-dimensionnement, design-system/) */
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../polices/AtkinsonHyperlegibleNext-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --nuit:#0F2340; --nuit-2:#1D4E89; --ambre:#F2A516; --ambre-survol:#D98F05; --ambre-clair:#FFF3D6;
+  --texte:#1F2A37; --gris:#4A5666; --fond:#F3F5F7; --ligne:#D5DBE2;
+  --ok:#146C3A; --ok-fond:#E4F2E9; --ok-bord:#9BCDAE; --ko:#B42318; --ko-fond:#FCE9E7; --ko-bord:#F0B3AD; --ne:#475569; --ne-fond:#EDF0F4;
+  --rayon:8px; --rayon-commande:3px;
+  --police:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --d-lente:640ms; --courbe-mesure:cubic-bezier(.22,1,.36,1); --courbe:cubic-bezier(.2,.7,.3,1);
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:var(--police);color:var(--texte);background:var(--fond);line-height:1.55;font-size:17px;font-variant-numeric:tabular-nums}
+a{color:var(--nuit-2)}
+.contenu{max-width:1040px;margin:0 auto;padding:0 20px}
+header.haut{background:var(--nuit);color:#fff}
+.barre{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.marque{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.05rem;letter-spacing:.01em}
+.marque svg{width:34px;height:34px;flex:none}
+.barre nav a{color:#fff;opacity:.85;text-decoration:none;font-size:.95rem;margin-left:18px}
+.barre nav a:hover{opacity:1}
+.hero{padding:56px 20px 72px}
+.pastille{display:inline-block;background:rgba(242,165,22,.16);color:var(--ambre);border:1px solid rgba(242,165,22,.45);border-radius:var(--rayon-commande);padding:4px 10px;font-size:.88rem;font-weight:600}
+h1{font-size:clamp(2rem,5.2vw,3.2rem);line-height:1.12;margin:18px 0 18px;max-width:18ch;letter-spacing:-.01em}
+.hero p.chapeau{font-size:1.15rem;max-width:58ch;color:#d9e2ee;margin:0 0 28px}
+.boutons{display:flex;flex-wrap:wrap;gap:12px}
+.bouton{display:inline-flex;align-items:center;padding:12px 22px;border-radius:var(--rayon-commande);font-weight:720;text-decoration:none;min-height:48px;border:2px solid transparent;transition:background-color 120ms var(--courbe)}
+.bouton:active{transform:translateY(1px)}
+.bouton.principal{background:var(--ambre);color:var(--nuit);border-color:var(--ambre)}
+.bouton.principal:hover{background:var(--ambre-survol);border-color:var(--ambre-survol)}
+.bouton.second{border-color:rgba(255,255,255,.6);color:#fff}
+.bouton.second:hover{background:rgba(255,255,255,.08)}
+section{padding:64px 0}
+section.alt{background:#fff;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+h2{font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.2;margin:0 0 12px;color:var(--nuit)}
+.intro{color:var(--gris);max-width:62ch;margin:0 0 32px}
+.etapes{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));counter-reset:e}
+.etapes li{background:#fff;border:1px solid var(--ligne);border-radius:var(--rayon);padding:22px;counter-increment:e}
+.etapes li::before{content:counter(e);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--nuit);color:#fff;font-weight:700;margin-bottom:10px}
+.etapes h3{margin:0 0 6px;font-size:1.08rem;color:var(--nuit)}
+.etapes p{margin:0;color:var(--gris);font-size:.97rem}
+.etats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.etat{border-radius:var(--rayon);padding:20px;border:1px solid transparent;border-left-width:6px}
+.etat strong{display:flex;align-items:center;gap:8px;font-size:1.05rem}
+.etat p{margin:8px 0 0;font-size:.96rem}
+.etat.ok{background:var(--ok-fond);border-color:var(--ok-bord);border-left-color:var(--ok)}.etat.ok strong{color:var(--ok)}
+.etat.ko{background:var(--ko-fond);border-color:var(--ko-bord);border-left-color:var(--ko)}.etat.ko strong{color:var(--ko)}
+.etat.ne{background:var(--ne-fond);border:1.5px dashed var(--ne);border-left:6px dashed var(--ne)}.etat.ne strong{color:var(--ne)}
+.icone{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;flex:none}
+.icone svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ok .icone{background:var(--ok)}.ko .icone{background:var(--ko)}.ne .icone{background:var(--ne)}
+.note{margin-top:22px;color:var(--gris);font-size:.95rem;max-width:70ch}
+.profils{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.profil{border:1px solid var(--ligne);border-radius:var(--rayon);padding:22px;background:var(--fond)}
+.profil.prioritaire{border:2px solid var(--ambre);background:var(--ambre-clair)}
+.profil h3{margin:0 0 6px;color:var(--nuit)}
+.profil p{margin:0;color:var(--gris);font-size:.97rem}
+.etiquette{display:inline-block;font-size:.8rem;font-weight:700;color:var(--nuit);background:var(--ambre);border-radius:var(--rayon-commande);padding:2px 8px;margin-bottom:8px}
+.pilote{background:var(--nuit);color:#fff;border-radius:var(--rayon);padding:36px;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.pilote h2{color:#fff}
+.pilote ul{margin:0;padding-left:20px;color:#d9e2ee}
+.pilote li{margin:6px 0}
+.pilote h3{margin:0 0 8px;color:var(--ambre);font-size:1.08rem}
+.encart{background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.35);border-radius:var(--rayon);padding:16px;margin-top:18px;color:#d9e2ee;font-size:.96rem}
+details{border-bottom:1px solid var(--ligne);padding:16px 0}
+summary{cursor:pointer;font-weight:700;color:var(--nuit);font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--ambre);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--gris)}
+footer{background:var(--nuit);color:#b9c6d8;padding:32px 0;font-size:.9rem}
+footer p{margin:4px 0}
+:focus-visible{outline:3px solid var(--ambre);outline-offset:2px;border-radius:var(--rayon-commande)}
+/* Démonstration : un contrôle de compatibilité, avec la mesure (seule animation de la page) */
+.hero{display:grid;gap:40px;align-items:center}
+@media (min-width:900px){.hero{grid-template-columns:1.05fr .95fr}}
+.verif{background:#fff;color:var(--texte);border-radius:var(--rayon);border-left:6px solid var(--ok);padding:20px 20px 18px 22px;display:grid;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.verif h2{font-size:1.15rem;margin:0;color:var(--nuit)}
+.verif .liaison{margin:2px 0 0;font-size:.9rem;color:var(--gris)}
+.badge{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:3px 10px 3px 8px;border:1px solid var(--ok-bord);background:var(--ok-fond);color:var(--ok);border-radius:var(--rayon-commande);font-weight:720;font-size:.92rem}
+.badge svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.comparaison{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.comparaison .v{font-size:1.6rem;font-weight:600;color:var(--nuit);white-space:nowrap}
+.comparaison .u{font-weight:400;color:var(--gris)}
+.comparaison .op{color:var(--gris);font-size:1.2rem}
+.comparaison .marge{color:var(--ok);font-weight:720}
+.jauge{position:relative;padding-top:22px}
+.jauge .piste{position:relative;height:14px;border-radius:2px;background:#E9EDF1;border:1px solid var(--ligne)}
+.jauge .rempli{position:absolute;inset:0 auto 0 0;width:64.5%;background:var(--ok);transform-origin:left center}
+.jauge .limite{position:absolute;top:-6px;bottom:-6px;left:75%;width:3px;margin-left:-1.5px;background:var(--nuit)}
+.jauge .repere{position:absolute;top:0;left:75%;transform:translateX(-50%);font-size:.8rem;font-weight:600;color:var(--nuit);white-space:nowrap}
+.jauge .echelle{display:flex;justify-content:space-between;font-size:.8rem;color:var(--gris);margin-top:4px}
+.verif .exemple{margin:0;font-size:.8rem;color:var(--gris)}
+@media (prefers-reduced-motion:no-preference){
+  .jauge .rempli{animation:mesure var(--d-lente) var(--courbe-mesure) .3s both}
+  .verif .badge{animation:frappe 340ms var(--courbe) calc(.3s + var(--d-lente) * .7) both}
+}
+@keyframes mesure{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes frappe{0%{opacity:0;transform:scale(1.25)}60%{opacity:1;transform:scale(.97)}100%{transform:scale(1)}}
+details summary::after{transition:transform 200ms var(--courbe)}
+.barre{gap:12px;padding:14px 20px}
+.marque{min-width:0}
+.barre nav{flex:none}
+.barre nav a.acces{display:inline-block;white-space:nowrap;border:1.5px solid rgba(255,255,255,.6);border-radius:var(--rayon-commande);padding:6px 12px;opacity:1}
+@media (max-width:560px){.barre nav a:not(.acces){display:none}.barre nav a.acces{margin-left:0}.hero{padding:40px 20px 56px}section{padding:48px 0}.pilote{padding:24px}}
+</style>
+</head>
+<body>
+<header class="haut">
+  <div class="contenu barre">
+    <a class="marque" href="./" aria-label="Dimensionnement facile, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f2a516"/><g stroke="#0f2340" stroke-width="4" stroke-linecap="round"><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M49 15l-4 4M19 45l-4 4"/></g><circle cx="32" cy="32" r="13" fill="#0f2340"/><path d="M26 32.5l4.2 4.2L38.5 28" fill="none" stroke="#f2a516" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Dimensionnement facile
+    </a>
+    <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#pilot">Pilot installers</a><a href="#questions">Questions</a><a href="../" hreflang="fr" lang="fr">Français</a><a class="acces" href="https://dimensionnement-facile.onrender.com/compte/connexion/">Sign in</a></nav>
+  </div>
+  <div class="contenu hero">
+    <div>
+    <span class="pastille">Pilot open in Benin. Free during the launch phase.</span>
+    <h1>Solar sizing, from the client's needs to the client report.</h1>
+    <p class="chapeau">Describe your client's needs. The tool will work out what the system must deliver, check that the equipment you choose meets it, and prepare a report to hand over. <strong style="color:#fff">During the pilot, you can already create your account and prepare your projects; calculations will open as soon as the methods have been reviewed.</strong></p>
+    <div class="boutons">
+      <a class="bouton principal" href="https://dimensionnement-facile.onrender.com/compte/inscription/">Create my pilot account</a>
+      <a class="bouton second" href="#how">See how it works</a>
+    </div>
+    </div>
+    <figure class="verif" style="margin:0" aria-label="Example of a compatibility check">
+      <div>
+        <h2>Maximum open-circuit voltage of the array</h2>
+        <p class="liaison">3 × 335&#8239;Wp modules in series → MPPT charge controller 150/35</p>
+      </div>
+      <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Compatible within the limits checked</span>
+      <div class="comparaison"><span class="v">129.0&#8239;<span class="u">V</span></span><span class="op">≤</span><span class="v">150&#8239;<span class="u">V</span></span><span class="marge">14&#8239;% margin</span></div>
+      <div class="jauge" role="img" aria-label="129.0 volts against a 150 volt limit">
+        <span class="repere">limit 150&#8239;V</span>
+        <div class="piste"><div class="rempli"></div><div class="limite"></div></div>
+        <div class="echelle"><span>0</span><span>200&#8239;V</span></div>
+      </div>
+      <figcaption class="exemple">Illustration with fictitious values: this is not a calculation result. Calculations will open once the methods have been reviewed.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+<section id="how">
+  <div class="contenu">
+    <h2>Needs first, equipment second</h2>
+    <p class="intro">Too often, we start from the kit in stock and hope it will be enough. Here it is the other way round: the calculation starts from what your client really uses.</p>
+    <ol class="etapes">
+      <li><h3>Describe the needs</h3><p>Appliances, power ratings, hours of use, desired days of autonomy and installation site.</p></li>
+      <li><h3>Size the system</h3><p>Panel power, battery capacity, charge controller and inverter required, with formulas and assumptions shown.</p></li>
+      <li><h3>Choose your equipment</h3><p>From your own equipment catalogue, which you fill in with the datasheets of the products you use.</p></li>
+      <li><h3>Check and hand over the report</h3><p>Compatibility is checked, then a report sets out the needs, the calculations, the equipment and the limitations.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="contenu">
+    <h2>An honest check, with three possible answers</h2>
+    <p class="intro">Every compatibility check gives one of these three answers. Anything that could not be checked is never shown as passed.</p>
+    <div class="etats">
+      <div class="etat ok"><strong><span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span>Compatible within the limits checked</strong><p>The equipment meets the calculated need, and the remaining margin is shown for each check.</p></div>
+      <div class="etat ko"><strong><span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Not compatible</strong><p>A mismatch was found. The tool says which one, so you can fix it before going on site.</p></div>
+      <div class="etat ne"><strong><span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.8 9a3.3 3.3 0 1 1 4.7 3c-1 .5-1.5 1.2-1.5 2.2v.6M12 19h.01"/></svg></span>Cannot be assessed</strong><p>A value is missing, for example on an equipment datasheet. The tool says so clearly instead of guessing.</p></div>
+    </div>
+    <p class="note">The report helps you justify your choices to your client. It is neither a certification nor a certificate of compliance.</p>
+  </div>
+</section>
+
+<section>
+  <div class="contenu">
+    <h2>Who is it for?</h2>
+    <p class="intro">One calculation engine, with a guided mode to learn and an expert mode to control everything.</p>
+    <div class="profils">
+      <div class="profil prioritaire"><span class="etiquette">Launch priority</span><h3>Installers</h3><p>Size quickly, avoid equipment mistakes and give the client a professional report that builds trust.</p></div>
+      <div class="profil"><h3>Engineering firms and engineers</h3><p>Control every assumption and justify every result, with calculation versions tracked.</p></div>
+      <div class="profil"><h3>Students and trainers</h3><p>Understand the approach step by step, with formulas shown and a guided path.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="pilot">
+  <div class="contenu">
+    <div class="pilote">
+      <div>
+        <h2>Become a pilot installer</h2>
+        <p style="color:#d9e2ee;margin:0">We are looking for 20 to 30 installers in Benin, in Cotonou and across the country, to build the tool with them before it opens to the public. English-speaking installers from neighbouring countries are welcome to try it too.</p>
+        <div class="encart"><strong style="color:#fff">Sign-up is open.</strong> Create your account in the pilot application. You will receive a confirmation email to activate it. If the application opens in French, choose English at the bottom of any page.<div class="boutons" style="margin-top:14px"><a class="bouton principal" href="https://dimensionnement-facile.onrender.com/compte/inscription/">Create my pilot account</a><a class="bouton second" href="https://dimensionnement-facile.onrender.com/compte/connexion/">I already have an account</a></div></div>
+        <p style="color:#d9e2ee;margin:16px 0 0;font-size:.96rem">A question before signing up? Write to us on <a href="https://wa.me/22998021053?text=Hello%2C%20I%20am%20a%20solar%20installer%20and%20I%20would%20like%20to%20join%20the%20Dimensionnement%20facile%20pilot." style="color:#F2A516;font-weight:700">WhatsApp (+229 98 02 10 53)</a> or by email at <a href="mailto:marlyx151@gmail.com" style="color:#F2A516;font-weight:700">marlyx151@gmail.com</a>.</p>
+      </div>
+      <div>
+        <h3>What you get</h3>
+        <ul><li>Early access, free of charge</li><li>A direct line to the team</li><li>Features designed for your real projects</li><li>Your name among the pioneer installers, if you wish</li></ul>
+        <h3 style="margin-top:20px">What we ask of you</h3>
+        <ul><li>A 20-minute conversation about how you work</li><li>Testing the tool on a few real projects</li><li>Telling us frankly what does not work</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="contenu">
+    <h2>Frequently asked questions</h2>
+    <details><summary>Is the tool free?</summary><p>Yes, all features are free during the launch phase. This free period is a phase, announced as such. You will be able to support the project with a voluntary contribution, never compulsory.</p></details>
+    <details><summary>Which systems will it size?</summary><p>First, stand-alone (off-grid) photovoltaic systems with storage. Off-grid hybrid systems, with a generator or wind turbine, will come later.</p></details>
+    <details><summary>Does it work offline?</summary><p>No. The tool is fully online: your projects are saved automatically and available from your phone as well as from a computer.</p></details>
+    <details><summary>Is the report a certification?</summary><p>No. The report sets out the loads, the assumptions, the calculations and the check results. It helps you justify your choices, but it is neither a certification nor a certificate of compliance.</p></details>
+    <details><summary>Can I already size a system?</summary><p>Not yet. The pilot application is online: you can create your account and prepare your projects. Calculation results will only be shown once the methods have been reviewed and approved. We would rather show nothing than an unchecked result. We will not announce a date until it is certain.</p></details>
+    <details><summary>In which countries will it be available?</summary><p>The launch is in Benin. The tool will then open step by step to the rest of Africa, starting with neighbouring countries. The application is available in French and English.</p></details>
+    <details><summary>Is it tied to an equipment brand?</summary><p>No. The tool is independent of manufacturers and distributors. No brand can pay to be ranked higher in the results.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="contenu">
+    <p><strong style="color:#fff">Dimensionnement facile</strong> (working name, French for “easy sizing”). Solar sizing tool in pilot phase, launching in Benin, then in the rest of Africa.</p>
+    <p>Contact: <a href="https://wa.me/22998021053?text=Hello%2C%20I%20am%20a%20solar%20installer%20and%20I%20would%20like%20to%20join%20the%20Dimensionnement%20facile%20pilot." style="color:#F2A516">WhatsApp +229 98 02 10 53</a> · <a href="mailto:marlyx151@gmail.com" style="color:#F2A516">marlyx151@gmail.com</a></p>
+    <p>Practical guides (in French): <a href="../guides/" hreflang="fr" style="color:#F2A516">guides</a> · <a href="../glossaire/" hreflang="fr" style="color:#F2A516">glossary</a> · <a href="../" hreflang="fr" lang="fr" style="color:#F2A516">Version française</a></p>
+    <p>This site sets no cookies.</p>
+  </div>
+</footer>
+</body>
+</html>
