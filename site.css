@@ -42,6 +42,8 @@ tr:last-child td{border-bottom:none}
 .liste-guides p{margin:6px 0 0;color:var(--gris)}
 dl.glossaire dt{font-weight:700;color:var(--nuit);margin-top:18px}
 dl.glossaire dd{margin:4px 0 0;max-width:70ch}
+.raccourci{background:var(--ambre-clair);border-left:4px solid var(--ambre);border-radius:var(--rayon-commande);padding:10px 14px;margin:0 0 20px;font-size:.95rem}
+.raccourci a{font-weight:720}
 .appel{background:var(--nuit);color:#fff;border-radius:var(--rayon);padding:24px;margin:36px 0 8px}
 .appel h2{color:#fff;margin:0 0 8px;font-size:1.3rem}
 .appel p{color:#d9e2ee;margin:0 0 16px}
@@ -53,4 +55,4 @@ footer p{margin:4px 0;max-width:none}
 footer a{color:#F2A516}
 :focus-visible{outline:3px solid var(--ambre);outline-offset:2px;border-radius:var(--rayon-commande)}
 @media (max-width:560px){.barre nav a:not(.acces){display:none}.barre nav a.acces{margin-left:0}h2{margin-top:32px}}
-@media print{header.haut,footer,.appel{display:none}body{background:#fff}}
+@media print{header.haut,footer,.appel,.raccourci{display:none}body{background:#fff}}
