@@ -1,16 +1,15 @@
-# Dimensionnement facile — site vitrine
+# Dimensionnement facile : ancien site vitrine
 
-Page d'attente et site vitrine (statique, sans cookies) de l'outil de dimensionnement solaire en phase pilote.
-Nom provisoire. Publié par GitHub Pages depuis la branche `main`.
+Depuis le 22 décembre 2026, tout est dans l'application : <https://dimensionnement-facile.onrender.com/>. Ce dépôt ne sert plus qu'à **rediriger** les anciennes adresses.
 
-## Pages
+**À garder public, avec GitHub Pages actif** : des rapports PDF, des messages et des moteurs de recherche citent encore ces adresses, et la balise `google-site-verification` garde l'historique dans Search Console.
 
-| Adresse | Fichier | Comment le modifier |
-|---|---|---|
-| `/` | `index.html` | À la main. Garder la balise `google-site-verification` (Search Console). |
-| `/en/` | `en/index.html` | Généré : `python3 outils/anglais.py .` après toute modification de `index.html`. Le script échoue si une phrase française a changé : mettre alors sa traduction à jour dans le script. |
-| `/guides/`, `/guides/*/`, `/glossaire/` | `guides/…`, `glossaire/index.html` | Générés : `python3 outils/guides.py .` (le contenu est dans le script). |
-| `/404.html`, `/sitemap.xml`, `/robots.txt` | — | À la main ; ajouter toute nouvelle page au plan du site. |
+| Ancienne adresse | Nouvelle adresse |
+|---|---|
+| `/`, `/en/` | la page d'accueil de l'application, en français ou en anglais |
+| `/guides/`, `/guides/bilan-des-besoins/`, `/guides/donnees-du-site/`, `/guides/fiche-technique/` | mêmes chemins dans l'application |
+| `/glossaire/` | même chemin dans l'application |
 
-Les guides n'énoncent aucune formule de calcul tant que les méthodes ne sont pas approuvées par le relecteur technique (règle du projet).
-Feuille de style commune des guides : `site.css` (jetons du design system v0.1).
+- Toutes les pages, `404.html` et `sitemap.xml` sont fabriqués par `python3 outils/redirections.py .` Modifier le script, pas les pages. Si l'application change d'adresse (domaine à soi), changer `APP` dans ce script et relancer.
+- `apercu.png` et `apercu-en.png` : images des aperçus WhatsApp et Facebook.
+- Le texte des guides et du glossaire se modifie dans le dépôt `systeme-de-dimensionnement` : `application/templates/guides/` et `application/config/glossaire.py`.
