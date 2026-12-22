@@ -120,6 +120,8 @@ R1 = [  # (ancien, nouveau, nombre attendu)
  ("<p>Contact : <a ", "<p>Contact: <a ", 1),
  ('    <p>Guides pratiques : <a href="guides/bilan-des-besoins/" style="color:#F2A516">bilan des besoins</a> · <a href="guides/donnees-du-site/" style="color:#F2A516">données du site</a> · <a href="guides/fiche-technique/" style="color:#F2A516">lire une fiche technique</a> · <a href="glossaire/" style="color:#F2A516">glossaire</a> · <a href="en/" hreflang="en" lang="en" style="color:#F2A516">English version</a></p>',
   '    <p>Practical guides (in French): <a href="../guides/" hreflang="fr" style="color:#F2A516">guides</a> · <a href="../glossaire/" hreflang="fr" style="color:#F2A516">glossary</a> · <a href="../" hreflang="fr" lang="fr" style="color:#F2A516">Version française</a></p>', 1),
+ ('<p>Application : <a href="https://dimensionnement-facile.onrender.com/" style="color:#F2A516">l\'outil des installateurs solaires au Bénin, en images</a></p>',
+  '<p>Application: <a href="https://dimensionnement-facile.onrender.com/en/" style="color:#F2A516">the tool for solar installers in Benin, in pictures</a></p>', 1),
  ("<p>Ce site ne dépose aucun cookie.</p>", "<p>This site sets no cookies.</p>", 1),
  (WA_FR, WA_EN, 2),
 ]
