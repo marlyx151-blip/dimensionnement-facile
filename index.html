@@ -2,276 +2,30 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="refresh" content="0; url=https://dimensionnement-facile.onrender.com/">
+<link rel="canonical" href="https://dimensionnement-facile.onrender.com/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dimensionnement facile — dimensionnement solaire photovoltaïque autonome en ligne</title>
-<meta name="description" content="Outil en ligne pour les installateurs solaires, en phase pilote au Bénin : bilan des besoins, calcul des panneaux, batteries, régulateur et onduleur, vérification de compatibilité et rapport client. Les calculs s'ouvriront après relecture des méthodes. Gratuit pendant la phase de lancement.">
-<link rel="canonical" href="https://marlyx151-blip.github.io/dimensionnement-facile/">
-<link rel="alternate" hreflang="fr" href="https://marlyx151-blip.github.io/dimensionnement-facile/">
-<link rel="alternate" hreflang="en" href="https://marlyx151-blip.github.io/dimensionnement-facile/en/">
-<link rel="alternate" hreflang="x-default" href="https://marlyx151-blip.github.io/dimensionnement-facile/">
-<meta name="theme-color" content="#0F2340">
+<title>Dimensionnement solaire en ligne au Bénin | Dimensionnement facile</title>
+<meta name="description" content="Outil en ligne pour les installateurs solaires au Bénin : relevez les appareils, le site et le matériel, puis sortez un dossier PDF clair. Pilote gratuit.">
 <meta name="google-site-verification" content="tWq9VlHgLbetvHw3ChYmv-j1P-AgizOc5v8ppE6kJDE">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="polices/AtkinsonHyperlegibleNext-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:locale:alternate" content="en_US">
-<meta name="geo.region" content="BJ">
 <meta property="og:site_name" content="Dimensionnement facile">
-<meta property="og:title" content="Dimensionnement facile — le dimensionnement solaire vérifié">
-<meta property="og:description" content="Phase pilote ouverte au Bénin : créez votre compte et préparez vos projets. Les calculs s'ouvriront après relecture des méthodes. Gratuit pendant la phase de lancement.">
-<meta property="og:url" content="https://marlyx151-blip.github.io/dimensionnement-facile/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Dimensionnement solaire en ligne au Bénin">
+<meta property="og:description" content="Outil en ligne pour les installateurs solaires au Bénin : relevez les appareils, le site et le matériel, puis sortez un dossier PDF clair. Pilote gratuit.">
+<meta property="og:url" content="https://dimensionnement-facile.onrender.com/">
 <meta property="og:image" content="https://marlyx151-blip.github.io/dimensionnement-facile/apercu.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "name": "Dimensionnement facile",
-      "url": "https://marlyx151-blip.github.io/dimensionnement-facile/",
-      "inLanguage": "fr"
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {"@type": "Question", "name": "L'outil est-il gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, toutes les fonctions seront gratuites pendant la phase de lancement. Cette gratuité est une phase, annoncée comme telle. Vous pourrez soutenir le projet par une contribution volontaire, jamais obligatoire."}},
-        {"@type": "Question", "name": "Quelles installations pourra-t-on dimensionner ?", "acceptedAnswer": {"@type": "Answer", "text": "D'abord les installations photovoltaïques autonomes (hors réseau) avec stockage. Les installations hybrides hors réseau, avec groupe électrogène ou éolien, viendront ensuite."}},
-        {"@type": "Question", "name": "L'outil fonctionne-t-il sans connexion ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. L'outil est entièrement en ligne : vos projets sont enregistrés automatiquement et accessibles depuis votre téléphone comme depuis un ordinateur."}},
-        {"@type": "Question", "name": "Dans quels pays l'outil sera-t-il disponible ?", "acceptedAnswer": {"@type": "Answer", "text": "Le lancement se fait au Bénin. L'outil s'ouvrira ensuite progressivement au reste de l'Afrique. L'application est disponible en français et en anglais."}},
-        {"@type": "Question", "name": "Le rapport vaut-il certification ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Le rapport présente les besoins, les hypothèses, les calculs et les résultats de vérification. Il aide à justifier vos choix, mais ne remplace ni une certification ni une attestation de conformité."}}
-      ]
-    }
-  ]
-}
-</script>
-<style>
-/* Aligné sur le design system v0.1 « Plaque signalétique » (dépôt systeme-de-dimensionnement, design-system/) */
-@font-face{font-family:"Atkinson Hyperlegible Next";src:url("polices/AtkinsonHyperlegibleNext-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
-:root{
-  --nuit:#0F2340; --nuit-2:#1D4E89; --ambre:#F2A516; --ambre-survol:#D98F05; --ambre-clair:#FFF3D6;
-  --texte:#1F2A37; --gris:#4A5666; --fond:#F3F5F7; --ligne:#D5DBE2;
-  --ok:#146C3A; --ok-fond:#E4F2E9; --ok-bord:#9BCDAE; --ko:#B42318; --ko-fond:#FCE9E7; --ko-bord:#F0B3AD; --ne:#475569; --ne-fond:#EDF0F4;
-  --rayon:8px; --rayon-commande:3px;
-  --police:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --d-lente:640ms; --courbe-mesure:cubic-bezier(.22,1,.36,1); --courbe:cubic-bezier(.2,.7,.3,1);
-}
-*{box-sizing:border-box}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;font-family:var(--police);color:var(--texte);background:var(--fond);line-height:1.55;font-size:17px;font-variant-numeric:tabular-nums}
-a{color:var(--nuit-2)}
-.contenu{max-width:1040px;margin:0 auto;padding:0 20px}
-header.haut{background:var(--nuit);color:#fff}
-.barre{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-.marque{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.05rem;letter-spacing:.01em}
-.marque svg{width:34px;height:34px;flex:none}
-.barre nav a{color:#fff;opacity:.85;text-decoration:none;font-size:.95rem;margin-left:18px}
-.barre nav a:hover{opacity:1}
-.hero{padding:56px 20px 72px}
-.pastille{display:inline-block;background:rgba(242,165,22,.16);color:var(--ambre);border:1px solid rgba(242,165,22,.45);border-radius:var(--rayon-commande);padding:4px 10px;font-size:.88rem;font-weight:600}
-h1{font-size:clamp(2rem,5.2vw,3.2rem);line-height:1.12;margin:18px 0 18px;max-width:18ch;letter-spacing:-.01em}
-.hero p.chapeau{font-size:1.15rem;max-width:58ch;color:#d9e2ee;margin:0 0 28px}
-.boutons{display:flex;flex-wrap:wrap;gap:12px}
-.bouton{display:inline-flex;align-items:center;padding:12px 22px;border-radius:var(--rayon-commande);font-weight:720;text-decoration:none;min-height:48px;border:2px solid transparent;transition:background-color 120ms var(--courbe)}
-.bouton:active{transform:translateY(1px)}
-.bouton.principal{background:var(--ambre);color:var(--nuit);border-color:var(--ambre)}
-.bouton.principal:hover{background:var(--ambre-survol);border-color:var(--ambre-survol)}
-.bouton.second{border-color:rgba(255,255,255,.6);color:#fff}
-.bouton.second:hover{background:rgba(255,255,255,.08)}
-section{padding:64px 0}
-section.alt{background:#fff;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
-h2{font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.2;margin:0 0 12px;color:var(--nuit)}
-.intro{color:var(--gris);max-width:62ch;margin:0 0 32px}
-.etapes{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));counter-reset:e}
-.etapes li{background:#fff;border:1px solid var(--ligne);border-radius:var(--rayon);padding:22px;counter-increment:e}
-.etapes li::before{content:counter(e);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--nuit);color:#fff;font-weight:700;margin-bottom:10px}
-.etapes h3{margin:0 0 6px;font-size:1.08rem;color:var(--nuit)}
-.etapes p{margin:0;color:var(--gris);font-size:.97rem}
-.etats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
-.etat{border-radius:var(--rayon);padding:20px;border:1px solid transparent;border-left-width:6px}
-.etat strong{display:flex;align-items:center;gap:8px;font-size:1.05rem}
-.etat p{margin:8px 0 0;font-size:.96rem}
-.etat.ok{background:var(--ok-fond);border-color:var(--ok-bord);border-left-color:var(--ok)}.etat.ok strong{color:var(--ok)}
-.etat.ko{background:var(--ko-fond);border-color:var(--ko-bord);border-left-color:var(--ko)}.etat.ko strong{color:var(--ko)}
-.etat.ne{background:var(--ne-fond);border:1.5px dashed var(--ne);border-left:6px dashed var(--ne)}.etat.ne strong{color:var(--ne)}
-.icone{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;flex:none}
-.icone svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.ok .icone{background:var(--ok)}.ko .icone{background:var(--ko)}.ne .icone{background:var(--ne)}
-.note{margin-top:22px;color:var(--gris);font-size:.95rem;max-width:70ch}
-.profils{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
-.profil{border:1px solid var(--ligne);border-radius:var(--rayon);padding:22px;background:var(--fond)}
-.profil.prioritaire{border:2px solid var(--ambre);background:var(--ambre-clair)}
-.profil h3{margin:0 0 6px;color:var(--nuit)}
-.profil p{margin:0;color:var(--gris);font-size:.97rem}
-.etiquette{display:inline-block;font-size:.8rem;font-weight:700;color:var(--nuit);background:var(--ambre);border-radius:var(--rayon-commande);padding:2px 8px;margin-bottom:8px}
-.pilote{background:var(--nuit);color:#fff;border-radius:var(--rayon);padding:36px;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
-.pilote h2{color:#fff}
-.pilote ul{margin:0;padding-left:20px;color:#d9e2ee}
-.pilote li{margin:6px 0}
-.pilote h3{margin:0 0 8px;color:var(--ambre);font-size:1.08rem}
-.encart{background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.35);border-radius:var(--rayon);padding:16px;margin-top:18px;color:#d9e2ee;font-size:.96rem}
-details{border-bottom:1px solid var(--ligne);padding:16px 0}
-summary{cursor:pointer;font-weight:700;color:var(--nuit);font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--ambre);font-size:1.4rem;line-height:1}
-details[open] summary::after{content:"−"}
-details p{margin:10px 0 0;color:var(--gris)}
-footer{background:var(--nuit);color:#b9c6d8;padding:32px 0;font-size:.9rem}
-footer p{margin:4px 0}
-:focus-visible{outline:3px solid var(--ambre);outline-offset:2px;border-radius:var(--rayon-commande)}
-/* Démonstration : un contrôle de compatibilité, avec la mesure (seule animation de la page) */
-.hero{display:grid;gap:40px;align-items:center}
-@media (min-width:900px){.hero{grid-template-columns:1.05fr .95fr}}
-.verif{background:#fff;color:var(--texte);border-radius:var(--rayon);border-left:6px solid var(--ok);padding:20px 20px 18px 22px;display:grid;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.verif h2{font-size:1.15rem;margin:0;color:var(--nuit)}
-.verif .liaison{margin:2px 0 0;font-size:.9rem;color:var(--gris)}
-.badge{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:3px 10px 3px 8px;border:1px solid var(--ok-bord);background:var(--ok-fond);color:var(--ok);border-radius:var(--rayon-commande);font-weight:720;font-size:.92rem}
-.badge svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.comparaison{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
-.comparaison .v{font-size:1.6rem;font-weight:600;color:var(--nuit);white-space:nowrap}
-.comparaison .u{font-weight:400;color:var(--gris)}
-.comparaison .op{color:var(--gris);font-size:1.2rem}
-.comparaison .marge{color:var(--ok);font-weight:720}
-.jauge{position:relative;padding-top:22px}
-.jauge .piste{position:relative;height:14px;border-radius:2px;background:#E9EDF1;border:1px solid var(--ligne)}
-.jauge .rempli{position:absolute;inset:0 auto 0 0;width:64.5%;background:var(--ok);transform-origin:left center}
-.jauge .limite{position:absolute;top:-6px;bottom:-6px;left:75%;width:3px;margin-left:-1.5px;background:var(--nuit)}
-.jauge .repere{position:absolute;top:0;left:75%;transform:translateX(-50%);font-size:.8rem;font-weight:600;color:var(--nuit);white-space:nowrap}
-.jauge .echelle{display:flex;justify-content:space-between;font-size:.8rem;color:var(--gris);margin-top:4px}
-.verif .exemple{margin:0;font-size:.8rem;color:var(--gris)}
-@media (prefers-reduced-motion:no-preference){
-  .jauge .rempli{animation:mesure var(--d-lente) var(--courbe-mesure) .3s both}
-  .verif .badge{animation:frappe 340ms var(--courbe) calc(.3s + var(--d-lente) * .7) both}
-}
-@keyframes mesure{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes frappe{0%{opacity:0;transform:scale(1.25)}60%{opacity:1;transform:scale(.97)}100%{transform:scale(1)}}
-details summary::after{transition:transform 200ms var(--courbe)}
-.barre{gap:12px;padding:14px 20px}
-.marque{min-width:0}
-.barre nav{flex:none}
-.barre nav a.acces{display:inline-block;white-space:nowrap;border:1.5px solid rgba(255,255,255,.6);border-radius:var(--rayon-commande);padding:6px 12px;opacity:1}
-@media (max-width:560px){.barre nav a:not(.acces){display:none}.barre nav a.acces{margin-left:0}.hero{padding:40px 20px 56px}section{padding:48px 0}.pilote{padding:24px}}
-</style>
+<link rel="icon" href="https://marlyx151-blip.github.io/dimensionnement-facile/favicon.svg" type="image/svg+xml">
+<style>body{font-family:system-ui,sans-serif;line-height:1.5;background:#0B5FBF;color:#fff;margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;box-sizing:border-box}main{max-width:34rem}a{color:#fff;font-weight:700;overflow-wrap:anywhere;text-decoration-color:#FFCC1F;text-decoration-thickness:3px;text-underline-offset:5px}</style>
 </head>
 <body>
-<header class="haut">
-  <div class="contenu barre">
-    <a class="marque" href="./" aria-label="Dimensionnement facile, accueil">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f2a516"/><g stroke="#0f2340" stroke-width="4" stroke-linecap="round"><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M49 15l-4 4M19 45l-4 4"/></g><circle cx="32" cy="32" r="13" fill="#0f2340"/><path d="M26 32.5l4.2 4.2L38.5 28" fill="none" stroke="#f2a516" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Dimensionnement facile
-    </a>
-    <nav aria-label="Navigation principale"><a href="#fonctionnement">Comment ça marche</a><a href="#pilote">Installateurs pilotes</a><a href="guides/">Guides</a><a href="en/" hreflang="en" lang="en">English</a><a class="acces" href="https://dimensionnement-facile.onrender.com/compte/connexion/">Se connecter</a></nav>
-  </div>
-  <div class="contenu hero">
-    <div>
-    <span class="pastille">Phase pilote ouverte au Bénin. Gratuit pendant la phase de lancement.</span>
-    <h1>Le dimensionnement solaire, du besoin au rapport client.</h1>
-    <p class="chapeau">Décrivez le besoin de votre client. L'outil calculera ce que l'installation doit fournir, vérifiera que le matériel choisi y répond et préparera un rapport à lui remettre. <strong style="color:#fff">Pendant le pilote, vous pouvez déjà créer votre compte et préparer vos projets ; les calculs s'ouvriront dès que les méthodes auront été relues.</strong></p>
-    <div class="boutons">
-      <a class="bouton principal" href="https://dimensionnement-facile.onrender.com/compte/inscription/">Créer mon compte pilote</a>
-      <a class="bouton second" href="#fonctionnement">Voir comment ça marche</a>
-    </div>
-    </div>
-    <figure class="verif" style="margin:0" aria-label="Exemple de contrôle de compatibilité">
-      <div>
-        <h2>Tension à vide maximale du champ</h2>
-        <p class="liaison">3 modules de 335&#8239;Wc en série → régulateur MPPT 150/35</p>
-      </div>
-      <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Compatible dans les limites évaluées</span>
-      <div class="comparaison"><span class="v">129,0&#8239;<span class="u">V</span></span><span class="op">≤</span><span class="v">150&#8239;<span class="u">V</span></span><span class="marge">marge 14&#8239;%</span></div>
-      <div class="jauge" role="img" aria-label="129,0 volts sur une limite de 150 volts">
-        <span class="repere">limite 150&#8239;V</span>
-        <div class="piste"><div class="rempli"></div><div class="limite"></div></div>
-        <div class="echelle"><span>0</span><span>200&#8239;V</span></div>
-      </div>
-      <figcaption class="exemple">Aperçu de présentation, valeurs fictives : ce n'est pas un résultat de calcul. Les calculs s'ouvriront après relecture des méthodes.</figcaption>
-    </figure>
-  </div>
-</header>
-
 <main>
-<section id="fonctionnement">
-  <div class="contenu">
-    <h2>Le besoin d'abord, le matériel ensuite</h2>
-    <p class="intro">Trop souvent, on part du kit disponible et on espère qu'il suffira. Ici, c'est l'inverse : le calcul part de ce que votre client consomme vraiment.</p>
-    <ol class="etapes">
-      <li><h3>Décrire le besoin</h3><p>Appareils, puissances, heures d'utilisation, jours d'autonomie souhaités et site d'installation.</p></li>
-      <li><h3>Calculer l'installation</h3><p>Puissance des panneaux, capacité des batteries, régulateur et onduleur nécessaires, avec les formules et hypothèses visibles.</p></li>
-      <li><h3>Choisir votre matériel</h3><p>Dans votre propre catalogue d'équipements, que vous complétez avec les fiches des produits que vous utilisez.</p></li>
-      <li><h3>Vérifier et remettre le rapport</h3><p>La compatibilité est contrôlée, puis un rapport présente le besoin, les calculs, le matériel et les réserves.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="contenu">
-    <h2>Une vérification honnête, en trois réponses</h2>
-    <p class="intro">Chaque contrôle de compatibilité donne l'une de ces trois réponses. Ce qui n'a pas pu être vérifié n'est jamais présenté comme réussi.</p>
-    <div class="etats">
-      <div class="etat ok"><strong><span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span>Compatible dans les limites évaluées</strong><p>Le matériel répond au besoin calculé, et la marge restante est affichée pour chaque contrôle.</p></div>
-      <div class="etat ko"><strong><span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Incompatible</strong><p>Un écart a été trouvé. L'outil indique lequel, pour que vous puissiez corriger avant le chantier.</p></div>
-      <div class="etat ne"><strong><span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.8 9a3.3 3.3 0 1 1 4.7 3c-1 .5-1.5 1.2-1.5 2.2v.6M12 19h.01"/></svg></span>Non évaluable</strong><p>Une donnée manque, par exemple sur la fiche d'un équipement. L'outil le dit clairement au lieu de deviner.</p></div>
-    </div>
-    <p class="note">Le rapport aide à justifier vos choix devant votre client. Il ne remplace ni une certification, ni une attestation de conformité.</p>
-  </div>
-</section>
-
-<section>
-  <div class="contenu">
-    <h2>Pour qui ?</h2>
-    <p class="intro">Un seul moteur de calcul, avec un mode guidé pour apprendre et un mode expert pour tout maîtriser.</p>
-    <div class="profils">
-      <div class="profil prioritaire"><span class="etiquette">Priorité du lancement</span><h3>Installateurs</h3><p>Dimensionner vite, éviter les erreurs de matériel et remettre au client un rapport professionnel qui inspire confiance.</p></div>
-      <div class="profil"><h3>Bureaux d'études et ingénieurs</h3><p>Maîtriser chaque hypothèse et justifier chaque résultat, avec les versions de calcul tracées.</p></div>
-      <div class="profil"><h3>Étudiants et formateurs</h3><p>Comprendre la démarche étape par étape, avec les formules visibles et un parcours guidé.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="pilote">
-  <div class="contenu">
-    <div class="pilote">
-      <div>
-        <h2>Devenez installateur pilote</h2>
-        <p style="color:#d9e2ee;margin:0">Nous cherchons 20 à 30 installateurs au Bénin, à Cotonou comme dans le reste du pays, pour construire l'outil avec eux avant son ouverture au public.</p>
-        <div class="encart"><strong style="color:#fff">Les inscriptions sont ouvertes.</strong> Créez votre compte dans l'application pilote. Vous recevrez un courriel de confirmation pour activer votre compte.<div class="boutons" style="margin-top:14px"><a class="bouton principal" href="https://dimensionnement-facile.onrender.com/compte/inscription/">Créer mon compte pilote</a><a class="bouton second" href="https://dimensionnement-facile.onrender.com/compte/connexion/">J'ai déjà un compte</a></div></div>
-        <p style="color:#d9e2ee;margin:16px 0 0;font-size:.96rem">Une question avant de vous inscrire ? Écrivez-nous sur <a href="https://wa.me/22998021053?text=Bonjour%2C%20je%20suis%20installateur%20et%20je%20souhaite%20participer%20au%20pilote%20Dimensionnement%20facile." style="color:#F2A516;font-weight:700">WhatsApp (+229 98 02 10 53)</a> ou par courriel à <a href="mailto:marlyx151@gmail.com" style="color:#F2A516;font-weight:700">marlyx151@gmail.com</a>.</p>
-      </div>
-      <div>
-        <h3>Ce que vous recevez</h3>
-        <ul><li>Un accès en avant-première, gratuit</li><li>Un contact direct avec l'équipe</li><li>Des fonctions pensées pour vos vrais chantiers</li><li>Votre nom parmi les installateurs pionniers, si vous le souhaitez</li></ul>
-        <h3 style="margin-top:20px">Ce que nous vous demandons</h3>
-        <ul><li>Un échange de 20 minutes sur votre façon de travailler</li><li>Tester l'outil sur quelques projets réels</li><li>Nous dire franchement ce qui ne va pas</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="questions">
-  <div class="contenu">
-    <h2>Questions fréquentes</h2>
-    <details><summary>L'outil est-il gratuit ?</summary><p>Oui, toutes les fonctions seront gratuites pendant la phase de lancement. Cette gratuité est une phase, annoncée comme telle. Vous pourrez soutenir le projet par une contribution volontaire, jamais obligatoire.</p></details>
-    <details><summary>Quelles installations pourra-t-on dimensionner ?</summary><p>D'abord les installations photovoltaïques autonomes (hors réseau) avec stockage. Les installations hybrides hors réseau, avec groupe électrogène ou éolien, viendront ensuite.</p></details>
-    <details><summary>L'outil fonctionne-t-il sans connexion ?</summary><p>Non. L'outil est entièrement en ligne : vos projets sont enregistrés automatiquement et accessibles depuis votre téléphone comme depuis un ordinateur.</p></details>
-    <details><summary>Le rapport vaut-il certification ?</summary><p>Non. Le rapport présente les besoins, les hypothèses, les calculs et les résultats de vérification. Il aide à justifier vos choix, mais ne remplace ni une certification ni une attestation de conformité.</p></details>
-    <details><summary>Puis-je déjà calculer une installation ?</summary><p>Pas encore. L'application pilote est en ligne : vous pouvez créer votre compte et préparer vos projets. Les résultats de calcul s'afficheront seulement quand les méthodes auront été relues et approuvées. Nous préférons ne rien afficher plutôt qu'un résultat non vérifié. Nous n'annonçons pas de date tant qu'elle n'est pas sûre.</p></details>
-    <details><summary>Dans quels pays l'outil sera-t-il disponible ?</summary><p>Le lancement se fait au Bénin. L'outil s'ouvrira ensuite progressivement au reste de l'Afrique. L'application est disponible en français et en anglais.</p></details>
-    <details><summary>Est-ce lié à une marque de matériel ?</summary><p>Non. L'outil est indépendant des fabricants et des distributeurs. Aucune marque ne peut payer pour être mieux placée dans les résultats.</p></details>
-  </div>
-</section>
+<h1>Cette page a changé d’adresse</h1>
+<p>Vous allez être conduit à la nouvelle page. Si rien ne se passe, ouvrez-la ici :</p>
+<p><a href="https://dimensionnement-facile.onrender.com/">https://dimensionnement-facile.onrender.com/</a></p>
 </main>
-
-<footer>
-  <div class="contenu">
-    <p><strong style="color:#fff">Dimensionnement facile</strong> — nom provisoire. Outil de dimensionnement solaire en préparation, lancement au Bénin, puis dans le reste de l'Afrique.</p>
-    <p>Contact : <a href="https://wa.me/22998021053?text=Bonjour%2C%20je%20suis%20installateur%20et%20je%20souhaite%20participer%20au%20pilote%20Dimensionnement%20facile." style="color:#F2A516">WhatsApp +229 98 02 10 53</a> · <a href="mailto:marlyx151@gmail.com" style="color:#F2A516">marlyx151@gmail.com</a></p>
-    <p>Guides pratiques : <a href="guides/bilan-des-besoins/" style="color:#F2A516">bilan des besoins</a> · <a href="guides/donnees-du-site/" style="color:#F2A516">données du site</a> · <a href="guides/fiche-technique/" style="color:#F2A516">lire une fiche technique</a> · <a href="glossaire/" style="color:#F2A516">glossaire</a> · <a href="en/" hreflang="en" lang="en" style="color:#F2A516">English version</a></p>
-    <p>Application : <a href="https://dimensionnement-facile.onrender.com/" style="color:#F2A516">l'outil des installateurs solaires au Bénin, en images</a></p>
-    <p>Ce site ne dépose aucun cookie.</p>
-  </div>
-</footer>
 </body>
 </html>
